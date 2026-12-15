@@ -1,5 +1,15 @@
 # icoscp_core changelog
 
+## 0.3.14
+- #### metacore
+    - Regenerate from the current Scala backend: restore the `Network`
+      class and add a `networks` field, add `Bologna` and `Milano` to
+      `CityNetwork`, add `operationalPeriod`, and allow `documentation`
+      to hold a list of documents.
+- #### typing
+    - Add a missing return statement in
+      `ColumnLookupByLabel.lookup_column`.
+
 ## 0.3.13
 - #### metadata
     - Fix URI protocol rewriting.
