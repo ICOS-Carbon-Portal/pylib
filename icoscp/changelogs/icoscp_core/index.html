@@ -63,6 +63,14 @@
                 </li>
                 <li class="toctree-l2 current"><a class="reference internal current" href="#">icoscp_core</a>
     <ul class="current">
+    <li class="toctree-l3"><a class="reference internal" href="#0314">0.3.14</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="#metacore">metacore</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#typing">typing</a>
+    </li>
+        </ul>
+    </li>
     <li class="toctree-l3"><a class="reference internal" href="#0313">0.3.13</a>
         <ul>
     <li class="toctree-l4"><a class="reference internal" href="#metadata">metadata</a>
@@ -71,7 +79,7 @@
     </li>
     <li class="toctree-l3"><a class="reference internal" href="#0312">0.3.12</a>
         <ul>
-    <li class="toctree-l4"><a class="reference internal" href="#metacore">metacore</a>
+    <li class="toctree-l4"><a class="reference internal" href="#metacore_1">metacore</a>
     </li>
     <li class="toctree-l4"><a class="reference internal" href="#cpb">cpb</a>
     </li>
@@ -117,7 +125,7 @@
     </li>
     <li class="toctree-l4"><a class="reference internal" href="#queries">queries</a>
     </li>
-    <li class="toctree-l4"><a class="reference internal" href="#typing">typing</a>
+    <li class="toctree-l4"><a class="reference internal" href="#typing_1">typing</a>
     </li>
         </ul>
     </li>
@@ -165,7 +173,7 @@
     </li>
     <li class="toctree-l3"><a class="reference internal" href="#031">0.3.1</a>
         <ul>
-    <li class="toctree-l4"><a class="reference internal" href="#metacore_1">metacore</a>
+    <li class="toctree-l4"><a class="reference internal" href="#metacore_2">metacore</a>
     </li>
         </ul>
     </li>
@@ -189,7 +197,7 @@
         <ul>
     <li class="toctree-l4"><a class="reference internal" href="#cpb_6">cpb</a>
     </li>
-    <li class="toctree-l4"><a class="reference internal" href="#metacore_2">metacore</a>
+    <li class="toctree-l4"><a class="reference internal" href="#metacore_3">metacore</a>
     </li>
     <li class="toctree-l4"><a class="reference internal" href="#documentation_3">documentation</a>
     </li>
@@ -199,7 +207,7 @@
         <ul>
     <li class="toctree-l4"><a class="reference internal" href="#cpb_7">cpb</a>
     </li>
-    <li class="toctree-l4"><a class="reference internal" href="#metacore_3">metacore</a>
+    <li class="toctree-l4"><a class="reference internal" href="#metacore_4">metacore</a>
     </li>
     <li class="toctree-l4"><a class="reference internal" href="#jupyter">jupyter</a>
     </li>
@@ -261,6 +269,25 @@
             <div class="section" itemprop="articleBody">
               
                 <h1 id="icoscp_core-changelog">icoscp_core changelog</h1>
+<h2 id="0314">0.3.14</h2>
+<ul>
+<li>
+<h4 id="metacore">metacore</h4>
+<ul>
+<li>Regenerate from the current Scala backend: restore the <code>Network</code>
+  class and add a <code>networks</code> field, add <code>Bologna</code> and <code>Milano</code> to
+  <code>CityNetwork</code>, add <code>operationalPeriod</code>, and allow <code>documentation</code>
+  to hold a list of documents.</li>
+</ul>
+</li>
+<li>
+<h4 id="typing">typing</h4>
+<ul>
+<li>Add a missing return statement in
+  <code>ColumnLookupByLabel.lookup_column</code>.</li>
+</ul>
+</li>
+</ul>
 <h2 id="0313">0.3.13</h2>
 <ul>
 <li>
@@ -273,7 +300,7 @@
 <h2 id="0312">0.3.12</h2>
 <ul>
 <li>
-<h4 id="metacore">metacore</h4>
+<h4 id="metacore_1">metacore</h4>
 <ul>
 <li>Regenerate from the current Scala backend: remove the <code>Network</code>
   class, update <code>CityNetwork</code> literals, and add <code>empty_dict_to_none</code>
@@ -376,7 +403,7 @@
 </ul>
 </li>
 <li>
-<h4 id="typing">typing</h4>
+<h4 id="typing_1">typing</h4>
 <ul>
 <li>Assorted type annotation fixes.</li>
 </ul>
@@ -476,7 +503,7 @@
 <h2 id="031">0.3.1</h2>
 <ul>
 <li>
-<h4 id="metacore_1">metacore</h4>
+<h4 id="metacore_2">metacore</h4>
 <ul>
 <li>Metadata updates accompanying CF-compliant NetCDF preview support.</li>
 </ul>
@@ -525,7 +552,7 @@
 </ul>
 </li>
 <li>
-<h4 id="metacore_2">metacore</h4>
+<h4 id="metacore_3">metacore</h4>
 <ul>
 <li>Use frozen dataclasses; fix person and role metadata.</li>
 </ul>
@@ -547,7 +574,7 @@
 </ul>
 </li>
 <li>
-<h4 id="metacore_3">metacore</h4>
+<h4 id="metacore_4">metacore</h4>
 <ul>
 <li>Make all dataclasses immutable.</li>
 <li>Add extensions for <code>GeoFeature</code> classes with a <code>geo</code> field.</li>
