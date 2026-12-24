@@ -59,6 +59,51 @@ def test_get_all_stations(ids: list | None, progress: bool,
     assert res == expected
 
 
+@pytest.mark.parametrize('ids, expected', [
+    ('ZSF', ['ZSF']),
+    ('hhhh', ['HHHH']),
+    # ICOS id of the ZUR200 STILT station
+    ('ZUE', ['ZUR200']),
+    (['ZUE', 'HHHH'], ['HHHH', 'ZUR200']),
+])
+def test_find_id_assembles_only_requested(ids: str | list,
+                                          expected: list[str],
+                                          tmp_path, monkeypatch):
+    """Test that find(id=...) does not cycle through all the stations."""
+    station_info = tmp_path / 'station_info.csv'
+    station_info.write_text(
+        'STILT id,STILT name,ICOS id,ICOS height,Country\n'
+        'HHHH,,,,IE\n'
+        'ZSF,Zugspitze,ZSF,3.0,DE\n'
+        'ZUR200,Zurich,ZUE,200,CH\n'
+        'ZWO200,Zwolle,,,NL\n'
+    )
+    icos_stations = [
+        stiltstation.StationLite(
+            uri=f'http://meta.icos-cp.eu/resources/stations/AS_{icos_id}',
+            id=icos_id, type_uri='', name=icos_id, country_code=country,
+            lat=None, lon=None, elevation=None, geo_json=None,
+            label=icos_id, comments=[]
+        )
+        for icos_id, country in [('ZSF', 'DE'), ('ZUE', 'CH')]
+    ]
+    assembled = []
+    get_stn_info = stiltstation.get_stn_info
+
+    def record_stn_info(loc, station_id, *args):
+        assembled.append(station_id)
+        return get_stn_info(loc, station_id, *args)
+
+    monkeypatch.setattr(stiltstation, 'STILTINFO', station_info)
+    monkeypatch.setattr(stiltstation.meta, 'list_stations',
+                        lambda *_: icos_stations)
+    monkeypatch.setattr(stiltstation, 'get_stn_info', record_stn_info)
+
+    res = stiltstation.find(id=ids, progress=False)
+    assert sorted(res) == expected
+    assert sorted(assembled) == expected
+
+
 @pytest.mark.parametrize('stn_info, expected', [
     (test_data['ZSF']['no_geo_info']['ZSF'], test_data['ZSF']['geo_info']),
     (test_data['HHHH']['no_geo_info']['HHHH'], test_data['HHHH']['geo_info']),
