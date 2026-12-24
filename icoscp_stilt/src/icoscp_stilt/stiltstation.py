@@ -324,11 +324,13 @@ def __get_object(stations):
 
 def __get_stations(ids: list | None = None,
                    progress: bool = True,
+                   *, match_icos_ids: bool = False,
                    ) -> dict[Any, Any]:
     """
     Get all stilt stations available on the server and return a
     dictionary with metadata. Keys for the dictionary are stilt station
-    id's.
+    id's. If ids are provided, only these stations are assembled. Set
+    match_icos_ids to True to look up the ids among ICOS station id's too.
     """
 
     all_stations = {}
@@ -339,13 +341,18 @@ def __get_stations(ids: list | None = None,
         if p.is_symlink() and p.exists():
             all_stations[p.name] = p
 
+    df = pd.read_csv(STILTINFO)
+
     all_station_ids = list(all_stations.keys())
     # If no station ids are provided then all stations are returned.
-    requested_stations = list(
-        set([i.upper() for i in ids]).intersection(all_station_ids)
-    ) if ids else all_station_ids
+    requested_stations = all_station_ids
+    if ids:
+        requested_ids = {i.upper() for i in ids}
+        if match_icos_ids:
+            icos_rows = df['ICOS id'].isin(requested_ids)
+            requested_ids.update(df.loc[icos_rows, 'STILT id'])
+        requested_stations = list(requested_ids.intersection(all_station_ids))
 
-    df = pd.read_csv(STILTINFO)
     icos_stations = {s.id: s for s in meta.list_stations(ATMO_STATION)}
 
     stations = {}
@@ -567,13 +574,19 @@ def find(**kwargs):
     if 'stations' in kwargs:
         stations = kwargs['stations']
     else:
-        # start with getting all stations
         # check if progressbar should be visible or not, default True, visible
         progress = True
         if 'progress' in kwargs.keys():
             progress = kwargs['progress']
 
-        stations = __get_stations(progress=progress)
+        # with an id filter, assemble only the matching stations
+        ids = None
+        if 'id' in kwargs:
+            ids = kwargs['id']
+            ids = [ids] if isinstance(ids, str) else list(ids)
+            kwargs['id'] = ids
+
+        stations = __get_stations(ids, progress, match_icos_ids=True)
 
     # with no keyword arguments, return all stations
     # in default format (see _outfmt())
